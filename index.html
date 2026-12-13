@@ -1,0 +1,1899 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KG INSTALLE (@kg_installe) — Aménagement Boutiques & Dépannage 24/7</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        };
+
+        // Repli sécurisé pour toute image indisponible
+        window.handleImgError = function(el) {
+            if (!el) return;
+            if (el.dataset.fallbackApplied === '1') {
+                el.style.opacity = '0.35';
+                return;
+            }
+            el.dataset.fallbackApplied = '1';
+            el.src = 'https://placehold.co/900x600/F3EDE2/0066E6?text=KG+INSTALLE';
+        };
+    </script>
+    <style>
+        body {
+            background-color: #FAF7F2;
+            color: #141820;
+        }
+
+        .pro-only {
+            display: none !important;
+        }
+        body.pro-mode .pro-only {
+            display: inline-flex !important;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .modal-enter {
+            animation: slideUp 0.2s ease-out forwards;
+        }
+
+        .surface-albâtre {
+            background-color: #FAF7F2;
+        }
+        .surface-sable {
+            background-color: #F3EDE2;
+        }
+        .surface-pierre {
+            background-color: #EAE0D0;
+        }
+        .border-pierre {
+            border-color: #DFD5C5;
+        }
+
+        /* Finitions d'interface mobile haut de gamme */
+        .mobile-card-elevated {
+            box-shadow: 0 10px 28px -12px rgba(20, 24, 32, 0.08), 0 2px 6px -1px rgba(20, 24, 32, 0.04);
+        }
+        .mobile-safe-bottom {
+            padding-bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px));
+        }
+        @media (min-width: 768px) {
+            .mobile-safe-bottom {
+                padding-bottom: 0;
+            }
+        }
+    </style>
+</head>
+<body class="surface-albâtre text-[#141820] font-sans antialiased selection:bg-[#0070F3] selection:text-white mobile-safe-bottom">
+
+    <!-- BANDEAU SUPÉRIEUR BEIGE SABLE -->
+    <div class="surface-pierre text-[#141820] text-[11px] sm:text-xs py-2 px-3 sm:px-4 border-b border-pierre">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-1.5 sm:gap-2">
+            <div class="flex flex-wrap items-center gap-1.5 sm:gap-3">
+                <span class="font-bold text-[#0058C2]">Basé à Paris</span>
+                <span class="text-[#8B7E6A]">•</span>
+                <span>Boutiques en France</span>
+                <span class="hidden sm:inline text-[#8B7E6A]">•</span>
+                <span class="hidden sm:inline font-semibold text-[#141820]">5 boutiques installées en 1 semaine</span>
+            </div>
+            <div class="flex items-center gap-2 sm:gap-4">
+                <span class="font-semibold text-[#0058C2]">Urgence 24/7 ÎDF :</span>
+                <a id="topbar-emergency-link" href="tel:0759089273" class="font-extrabold text-[#141820] hover:text-[#0070F3] transition whitespace-nowrap">
+                    <span id="topbar-emergency-phone">07 59 08 92 73</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- EN-TÊTE PRINCIPAL COMPACT ET NET SUR MOBILE -->
+    <header class="sticky top-0 z-40 bg-[#FAF7F2]/95 backdrop-blur-md border-b border-pierre shadow-sm">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20 gap-2 sm:gap-3">
+                <a href="#accueil" class="flex items-center gap-2.5 min-w-0 group">
+                    <div data-kg-logo class="w-10 h-10 sm:w-12 sm:h-12 rounded-full overflow-hidden shadow-md border border-slate-300/60 shrink-0 transition-transform group-hover:scale-105"></div>
+                    <div class="min-w-0">
+                        <div class="flex items-center gap-1.5">
+                            <span class="font-display font-extrabold text-sm sm:text-xl tracking-tight text-[#141820] truncate">KG INSTALLE</span>
+                            <span id="header-ig-badge" class="hidden md:inline-block text-[11px] font-bold bg-[#EAE0D0] text-[#0058C2] px-2 py-0.5 rounded-full border border-[#D4C7B2]">@kg_installe</span>
+                        </div>
+                        <p class="text-[10px] sm:text-[11px] text-[#5C5449] font-medium truncate">Boutiques & Dépannage 24/7</p>
+                    </div>
+                </a>
+
+                <nav class="hidden lg:flex items-center gap-6 text-sm font-semibold text-[#3B352D]">
+                    <a href="#prestations" class="hover:text-[#0070F3] transition">Prestations</a>
+                    <a href="#depannage" class="hover:text-[#0070F3] transition">Dépannage 24/7</a>
+                    <a href="#references" class="hover:text-[#0070F3] transition">Références & Zones</a>
+                    <a href="#contact" class="hover:text-[#0070F3] transition">Contact</a>
+                </nav>
+
+                <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+                    <button type="button" onclick="handleProButtonClick()" class="bg-[#F3EDE2] hover:bg-[#EAE0D0] text-[#141820] border border-[#D4C7B2] px-2.5 sm:px-3.5 py-2 sm:py-2.5 rounded-xl text-[11px] sm:text-sm font-bold transition cursor-pointer whitespace-nowrap">
+                        <span id="pro-btn-label">Espace Pro</span>
+                    </button>
+                    <a href="#contact" class="bg-[#0070F3] hover:bg-[#0058C2] text-white px-3 sm:px-5 py-2 sm:py-2.5 rounded-xl text-[11px] sm:text-sm font-bold transition shadow-md cursor-pointer whitespace-nowrap">
+                        Devis
+                    </a>
+                    <button type="button" onclick="toggleMobileNav()" aria-label="Menu" class="lg:hidden p-2 sm:p-2.5 rounded-xl border border-[#D4C7B2] bg-[#F3EDE2] text-[#141820] hover:bg-[#EAE0D0] cursor-pointer">
+                        <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div id="mobile-nav" class="hidden lg:hidden surface-sable border-t border-pierre px-4 py-4 space-y-2 shadow-lg">
+            <a href="#prestations" onclick="closeMobileNav()" class="block px-3.5 py-2.5 rounded-xl text-sm font-semibold text-[#141820] hover:bg-[#EAE0D0]">Prestations</a>
+            <a href="#depannage" onclick="closeMobileNav()" class="block px-3.5 py-2.5 rounded-xl text-sm font-semibold text-[#0058C2] hover:bg-[#EAE0D0]">Dépannage d'urgence 24/7</a>
+            <a href="#references" onclick="closeMobileNav()" class="block px-3.5 py-2.5 rounded-xl text-sm font-semibold text-[#141820] hover:bg-[#EAE0D0]">Références & Zones</a>
+            <a href="#contact" onclick="closeMobileNav()" class="block px-3.5 py-2.5 rounded-xl text-sm font-semibold text-[#141820] hover:bg-[#EAE0D0]">Contact</a>
+        </div>
+    </header>
+
+    <!-- HERO BLANC CASSÉ / BEIGE SABLE -->
+    <section id="accueil" class="relative overflow-hidden surface-albâtre border-b border-pierre">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-9 sm:py-16 lg:py-20">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+                <div class="lg:col-span-8 space-y-4 sm:space-y-6">
+                    <div class="inline-flex flex-wrap items-center gap-2 surface-sable border border-[#D4C7B2] px-3.5 py-1.5 rounded-full text-[11px] sm:text-sm font-semibold text-[#0058C2] shadow-sm">
+                        <span class="w-2 h-2 rounded-full bg-[#0070F3] shrink-0"></span>
+                        <span id="hero-badge-text"></span>
+                        <button type="button" onclick="quickEditField('heroBadge', 'Badge Hero')" class="pro-only bg-amber-300 text-[#141820] px-2 py-0.5 rounded text-[11px] font-extrabold cursor-pointer">Modifier</button>
+                    </div>
+
+                    <div class="flex flex-wrap items-start gap-2.5">
+                        <h1 id="hero-title-text" class="font-display text-[1.75rem] sm:text-5xl lg:text-[3.2rem] font-extrabold leading-[1.15] tracking-tight text-[#141820]"></h1>
+                        <button type="button" onclick="quickEditField('heroTitle', 'Titre principal')" class="pro-only bg-amber-300 text-[#141820] px-2.5 py-1 rounded-lg text-xs font-extrabold shrink-0 cursor-pointer">Modifier</button>
+                    </div>
+
+                    <div class="flex flex-wrap items-start gap-2.5">
+                        <p id="hero-subtitle-text" class="text-[15px] sm:text-lg text-[#4A433A] leading-relaxed max-w-2xl"></p>
+                        <button type="button" onclick="quickEditField('heroSubtitle', 'Texte d\'accroche')" class="pro-only bg-amber-300 text-[#141820] px-2.5 py-1 rounded-lg text-xs font-extrabold shrink-0 cursor-pointer">Modifier</button>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row gap-2.5 sm:gap-3.5 pt-1">
+                        <a id="hero-project-call" href="tel:0766009703" class="bg-[#0070F3] hover:bg-[#0058C2] active:scale-[0.99] text-white font-extrabold px-5 sm:px-6 py-3.5 sm:py-4 rounded-xl text-sm sm:text-base transition shadow-lg text-center whitespace-nowrap">
+                            Projets : <span id="hero-project-phone">07 66 00 97 03</span>
+                        </a>
+                        <div class="grid grid-cols-2 sm:flex gap-2.5 sm:gap-3.5">
+                            <a id="hero-wa-btn" href="https://wa.me/33766009703" target="_blank" rel="noopener noreferrer" class="surface-sable hover:bg-[#EAE0D0] active:scale-[0.99] text-[#141820] border border-[#D4C7B2] font-bold px-4 sm:px-6 py-3.5 sm:py-4 rounded-xl text-xs sm:text-base transition text-center whitespace-nowrap">
+                                WhatsApp
+                            </a>
+                            <a href="#depannage" class="bg-white hover:bg-[#F3EDE2] active:scale-[0.99] text-[#0058C2] border border-[#0070F3]/35 font-bold px-4 sm:px-6 py-3.5 sm:py-4 rounded-xl text-xs sm:text-base transition text-center whitespace-nowrap">
+                                Urgence 24/7
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Repères clés compacts sur mobile -->
+                    <div class="grid grid-cols-3 gap-2 pt-2">
+                        <div class="bg-white/90 border border-pierre rounded-xl p-2.5 sm:p-3 text-center sm:text-left mobile-card-elevated">
+                            <p class="font-display font-extrabold text-xs sm:text-sm text-[#141820]">5 boutiques</p>
+                            <p class="text-[10px] sm:text-xs text-[#5C5449]">En 1 semaine</p>
+                        </div>
+                        <div class="bg-white/90 border border-pierre rounded-xl p-2.5 sm:p-3 text-center sm:text-left mobile-card-elevated">
+                            <p class="font-display font-extrabold text-xs sm:text-sm text-[#141820]">TCE & Réseaux</p>
+                            <p class="text-[10px] sm:text-xs text-[#5C5449]">1 interlocuteur</p>
+                        </div>
+                        <div class="bg-white/90 border border-pierre rounded-xl p-2.5 sm:p-3 text-center sm:text-left mobile-card-elevated">
+                            <p class="font-display font-extrabold text-xs sm:text-sm text-[#0058C2]">24h/24 • 7j/7</p>
+                            <p class="text-[10px] sm:text-xs text-[#5C5449]">Île-de-France</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ACTIVITÉS ET PRESTATIONS -->
+    <section id="prestations" class="py-12 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-8 sm:mb-10 space-y-2">
+            <span class="text-xs font-extrabold uppercase tracking-widest text-[#0070F3]">Activités et prestations</span>
+            <h2 class="font-display text-2xl sm:text-4xl font-extrabold text-[#141820]">
+                Aménagement, TCE, informatique & finitions
+            </h2>
+        </div>
+        <div id="services-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8"></div>
+    </section>
+
+    <!-- DÉPANNAGE D'URGENCE 24/7 -->
+    <section id="depannage" class="py-12 sm:py-20 surface-sable border-y border-pierre">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+                <div class="space-y-3 max-w-2xl">
+                    <span class="inline-block text-xs font-extrabold uppercase tracking-widest text-[#0058C2] bg-white border border-pierre px-3 py-1 rounded-full">
+                        Urgence 24h/24 & 7j/7
+                    </span>
+                    <h2 id="urg-title-text" class="font-display text-2xl sm:text-4xl font-extrabold text-[#141820]"></h2>
+                    <p id="urg-desc-text" class="text-sm sm:text-base text-[#4A433A] leading-relaxed"></p>
+                </div>
+
+                <div class="bg-white rounded-2xl border border-pierre p-5 sm:p-6 shadow-md shrink-0 space-y-3">
+                    <p class="text-xs font-extrabold uppercase tracking-wider text-[#0058C2]">Ligne dépannage 24/7 Île-de-France</p>
+                    <p id="urg-phone-display" class="font-display text-2xl sm:text-3xl font-extrabold text-[#141820]">07 59 08 92 73</p>
+                    <div class="flex flex-wrap gap-2.5">
+                        <a id="urg-call-btn" href="tel:0759089273" class="bg-[#0070F3] hover:bg-[#0058C2] text-white font-extrabold px-4 py-2.5 rounded-xl text-xs sm:text-sm transition">
+                            Appeler maintenant
+                        </a>
+                        <a id="urg-wa-btn" href="https://wa.me/33766009703" target="_blank" rel="noopener noreferrer" class="surface-sable hover:bg-[#EAE0D0] text-[#141820] border border-[#D4C7B2] font-bold px-4 py-2.5 rounded-xl text-xs sm:text-sm transition">
+                            WhatsApp urgence
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-white rounded-2xl border border-pierre p-6 shadow-sm space-y-2.5">
+                    <span class="inline-block text-xs font-extrabold uppercase tracking-wider text-[#0070F3] bg-[#FAF7F2] border border-pierre px-3 py-1 rounded-full">Serrurerie urgence</span>
+                    <h3 class="font-display text-xl font-extrabold text-[#141820]">Ouverture de porte</h3>
+                    <p id="urg-card-1-text" class="text-sm text-[#4A433A] leading-relaxed"></p>
+                    <button type="button" onclick="quickEditField('emergency.card1', 'Carte ouverture de porte')" class="pro-only bg-amber-300 text-[#141820] px-2 py-0.5 rounded text-[11px] font-extrabold cursor-pointer">Modifier</button>
+                </div>
+
+                <div class="bg-white rounded-2xl border border-pierre p-6 shadow-sm space-y-2.5">
+                    <span class="inline-block text-xs font-extrabold uppercase tracking-wider text-[#0070F3] bg-[#FAF7F2] border border-pierre px-3 py-1 rounded-full">Plomberie urgence</span>
+                    <h3 class="font-display text-xl font-extrabold text-[#141820]">Débouchage de toilettes</h3>
+                    <p id="urg-card-2-text" class="text-sm text-[#4A433A] leading-relaxed"></p>
+                    <button type="button" onclick="quickEditField('emergency.card2', 'Carte débouchage toilettes')" class="pro-only bg-amber-300 text-[#141820] px-2 py-0.5 rounded text-[11px] font-extrabold cursor-pointer">Modifier</button>
+                </div>
+
+                <div class="bg-white rounded-2xl border border-pierre p-6 shadow-sm space-y-2.5">
+                    <span class="inline-block text-xs font-extrabold uppercase tracking-wider text-[#0070F3] bg-[#FAF7F2] border border-pierre px-3 py-1 rounded-full">Électricité urgence</span>
+                    <h3 class="font-display text-xl font-extrabold text-[#141820]">Dépannage électrique</h3>
+                    <p id="urg-card-3-text" class="text-sm text-[#4A433A] leading-relaxed"></p>
+                    <button type="button" onclick="quickEditField('emergency.card3', 'Carte dépannage électrique')" class="pro-only bg-amber-300 text-[#141820] px-2 py-0.5 rounded text-[11px] font-extrabold cursor-pointer">Modifier</button>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-[#D4C7B2] p-5 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                <div class="space-y-1">
+                    <p class="font-display font-extrabold text-base sm:text-lg text-[#141820]">
+                        Prix annoncés à l'avance & devis clair avant intervention
+                    </p>
+                    <p id="urg-transparency-text" class="text-xs sm:text-sm text-[#4A433A]"></p>
+                </div>
+                <button type="button" onclick="quickEditField('emergency.transparencyNote', 'Note transparence devis')" class="pro-only bg-amber-300 text-[#141820] px-3 py-1.5 rounded-lg text-xs font-extrabold shrink-0 cursor-pointer">Modifier</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ZONES & RÉFÉRENCES -->
+    <section id="references" class="py-16 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+        <div class="surface-sable rounded-3xl border border-pierre p-7 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-7 space-y-3">
+                <span class="text-xs font-extrabold uppercase tracking-widest text-[#0070F3]">Zones d'intervention & cadence</span>
+                <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-[#141820]">
+                    Cinq boutiques installées en une semaine
+                </h2>
+                <div class="flex flex-wrap items-start gap-2">
+                    <p id="zones-summary-text" class="text-[#4A433A] text-sm sm:text-base leading-relaxed"></p>
+                    <button type="button" onclick="quickEditField('zonesSummary', 'Résumé zones & cadence')" class="pro-only bg-amber-300 text-[#141820] px-2 py-0.5 rounded text-[11px] font-extrabold shrink-0 cursor-pointer">Modifier</button>
+                </div>
+            </div>
+
+            <div class="lg:col-span-5 bg-white rounded-2xl border border-pierre p-6 space-y-4 shadow-sm">
+                <div class="flex items-center justify-between">
+                    <span class="text-xs font-extrabold uppercase tracking-wider text-[#5C5449]">Villes citées</span>
+                    <button type="button" onclick="quickEditField('citiesListText', 'Liste des villes')" class="pro-only bg-amber-300 text-[#141820] px-2 py-0.5 rounded text-[10px] font-extrabold cursor-pointer">Modifier</button>
+                </div>
+                <p id="cities-list-text" class="text-sm font-bold text-[#141820] leading-relaxed"></p>
+                <div class="pt-2 border-t border-pierre flex flex-wrap gap-2">
+                    <span class="text-xs font-bold surface-albâtre border border-pierre px-3 py-1 rounded-full text-[#0058C2]">Bocage</span>
+                    <span class="text-xs font-bold surface-albâtre border border-pierre px-3 py-1 rounded-full text-[#0058C2]">Mellow Yellow</span>
+                    <span class="text-xs font-bold surface-albâtre border border-pierre px-3 py-1 rounded-full text-[#0058C2]">Eram</span>
+                </div>
+            </div>
+        </div>
+
+        <div>
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+                <div>
+                    <span class="text-xs font-extrabold uppercase tracking-widest text-[#0070F3]">Galerie de réalisations</span>
+                    <h3 class="font-display text-2xl sm:text-3xl font-extrabold text-[#141820] mt-1">Exemples de chantiers & boutiques</h3>
+                </div>
+                <button type="button" onclick="openGalleryEditorModal(null)" class="pro-only bg-[#0070F3] hover:bg-[#0058C2] text-white font-extrabold px-4 py-2.5 rounded-xl text-xs shadow cursor-pointer shrink-0">
+                    + Ajouter une photo
+                </button>
+            </div>
+
+            <div id="gallery-grid" class="grid grid-cols-1 md:grid-cols-3 gap-7"></div>
+        </div>
+    </section>
+
+    <!-- CONTACT & DEMANDE -->
+    <section id="contact" class="py-16 sm:py-20 surface-sable border-t border-pierre">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-white rounded-3xl border border-pierre shadow-xl overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+                <div class="lg:col-span-5 bg-[#141820] text-[#FAF7F2] p-8 sm:p-10 flex flex-col justify-between space-y-8">
+                    <div class="space-y-4">
+                        <div class="flex items-center gap-3">
+                            <div data-kg-logo class="w-12 h-12 rounded-full overflow-hidden border border-slate-700 shrink-0"></div>
+                            <div>
+                                <p class="font-display font-extrabold text-lg">KG INSTALLE</p>
+                                <p id="contact-ig-label" class="text-xs font-bold text-sky-400">@kg_installe</p>
+                            </div>
+                        </div>
+                        <h2 class="font-display text-2xl sm:text-3xl font-extrabold leading-tight">Contact direct & prise en charge</h2>
+                        <p class="text-slate-300 text-sm leading-relaxed">
+                            Échangez directement pour vos projets d'aménagement de boutiques en France ou vos urgences 24/7 en Île-de-France.
+                        </p>
+                    </div>
+
+                    <div class="space-y-3 text-sm">
+                        <div class="bg-slate-900/90 border border-slate-800 p-4 rounded-2xl">
+                            <p class="text-xs text-slate-400 font-semibold">Téléphone — Projets</p>
+                            <a id="contact-proj-link" href="tel:0766009703" class="font-display text-lg font-extrabold text-white hover:text-sky-400 transition">
+                                <span id="contact-proj-phone">07 66 00 97 03</span>
+                            </a>
+                        </div>
+
+                        <div class="bg-slate-900/90 border border-slate-800 p-4 rounded-2xl">
+                            <p class="text-xs text-slate-400 font-semibold">Téléphone — Dépannage 24/7</p>
+                            <a id="contact-urg-link" href="tel:0759089273" class="font-display text-lg font-extrabold text-sky-400 hover:text-sky-300 transition">
+                                <span id="contact-urg-phone">07 59 08 92 73</span>
+                            </a>
+                        </div>
+
+                        <div class="flex flex-wrap gap-2.5 pt-1">
+                            <a id="contact-wa-link" href="https://wa.me/33766009703" target="_blank" rel="noopener noreferrer" class="flex-1 bg-[#0070F3] hover:bg-[#0058C2] text-white font-bold py-3 px-4 rounded-xl text-xs sm:text-sm text-center transition">
+                                WhatsApp
+                            </a>
+                            <a id="contact-ig-link" href="https://www.instagram.com/kg_installe/" target="_blank" rel="noopener noreferrer" class="flex-1 bg-slate-800 hover:bg-slate-700 text-white font-bold py-3 px-4 rounded-xl text-xs sm:text-sm text-center transition">
+                                Instagram
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-7 p-8 sm:p-10">
+                    <form id="lead-form" onsubmit="handleLeadSubmit(event)" class="space-y-5">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="lead-name" class="block text-xs font-bold uppercase tracking-wider text-[#3B352D] mb-1.5">Nom ou enseigne *</label>
+                                <input id="lead-name" type="text" required placeholder="Ex. : Boutique / Nom" class="w-full rounded-xl border border-[#D4C7B2] surface-albâtre px-4 py-3 text-sm text-[#141820] focus:border-[#0070F3] focus:bg-white outline-none">
+                            </div>
+                            <div>
+                                <label for="lead-phone" class="block text-xs font-bold uppercase tracking-wider text-[#3B352D] mb-1.5">Téléphone *</label>
+                                <input id="lead-phone" type="tel" required placeholder="06 00 00 00 00" class="w-full rounded-xl border border-[#D4C7B2] surface-albâtre px-4 py-3 text-sm text-[#141820] focus:border-[#0070F3] focus:bg-white outline-none">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="lead-category" class="block text-xs font-bold uppercase tracking-wider text-[#3B352D] mb-1.5">Type de demande</label>
+                                <select id="lead-category" class="w-full rounded-xl border border-[#D4C7B2] surface-albâtre px-4 py-3 text-sm font-medium text-[#141820] focus:border-[#0070F3] focus:bg-white outline-none">
+                                    <option value="Aménagement boutique / local">Aménagement boutique / local</option>
+                                    <option value="Travaux tous corps d'état (TCE)">Travaux tous corps d'état (TCE)</option>
+                                    <option value="Informatique & réseaux (RJ45 / Wi-Fi / PDV)">Informatique & réseaux (RJ45 / Wi-Fi / PDV)</option>
+                                    <option value="Finitions ouverture boutique">Finitions ouverture boutique</option>
+                                    <option value="Dépannage urgence 24/7 Île-de-France">Dépannage urgence 24/7 Île-de-France</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="lead-city" class="block text-xs font-bold uppercase tracking-wider text-[#3B352D] mb-1.5">Ville / Secteur *</label>
+                                <input id="lead-city" type="text" required placeholder="Paris / Île-de-France / Ville" class="w-full rounded-xl border border-[#D4C7B2] surface-albâtre px-4 py-3 text-sm text-[#141820] focus:border-[#0070F3] focus:bg-white outline-none">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="lead-message" class="block text-xs font-bold uppercase tracking-wider text-[#3B352D] mb-1.5">Votre besoin *</label>
+                            <textarea id="lead-message" rows="4" required placeholder="Décrivez votre projet d'aménagement, vos besoins réseaux/finitions ou votre urgence..." class="w-full rounded-xl border border-[#D4C7B2] surface-albâtre px-4 py-3 text-sm text-[#141820] focus:border-[#0070F3] focus:bg-white outline-none"></textarea>
+                        </div>
+
+                        <div id="lead-feedback" class="hidden rounded-xl bg-sky-50 border border-sky-200 p-4 text-sm text-sky-950 font-medium"></div>
+
+                        <button id="lead-submit-btn" type="submit" class="w-full bg-[#0070F3] hover:bg-[#0058C2] disabled:opacity-60 text-white font-extrabold py-4 px-6 rounded-xl text-sm sm:text-base transition shadow-lg cursor-pointer">
+                            Envoyer la demande
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PIED DE PAGE -->
+    <footer class="surface-pierre text-[#3B352D] border-t border-pierre pt-12 pb-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pb-8 border-b border-[#D4C7B2]">
+                <div class="space-y-3">
+                    <div class="flex items-center gap-3">
+                        <div data-kg-logo class="w-11 h-11 rounded-full overflow-hidden border border-slate-400/50 shrink-0"></div>
+                        <div>
+                            <p class="font-display font-extrabold text-base text-[#141820]">KG INSTALLE</p>
+                            <p id="footer-ig-text" class="text-xs font-bold text-[#0058C2]">@kg_installe</p>
+                        </div>
+                    </div>
+                    <p class="text-xs sm:text-sm text-[#4A433A] leading-relaxed">
+                        Aménagement intérieur de boutiques, travaux tous corps d'état, informatique & réseaux, finitions et dépannage d'urgence 24/7 en Île-de-France.
+                    </p>
+                </div>
+
+                <div class="space-y-2 text-xs sm:text-sm">
+                    <p class="font-extrabold uppercase tracking-wider text-[11px] text-[#5C5449]">Téléphones & Réseaux</p>
+                    <p><strong>Projets :</strong> <a id="footer-proj-link" href="tel:0766009703" class="font-bold text-[#0058C2] hover:underline"><span id="footer-proj-phone">07 66 00 97 03</span></a></p>
+                    <p><strong>Dépannage 24/7 :</strong> <a id="footer-urg-link" href="tel:0759089273" class="font-bold text-[#0058C2] hover:underline"><span id="footer-urg-phone">07 59 08 92 73</span></a></p>
+                    <p><strong>WhatsApp :</strong> <a id="footer-wa-link" href="https://wa.me/33766009703" target="_blank" rel="noopener noreferrer" class="font-semibold text-[#141820] hover:text-[#0070F3] underline">Message direct WhatsApp</a></p>
+                    <p><strong>Instagram :</strong> <a id="footer-ig-link" href="https://www.instagram.com/kg_installe/" target="_blank" rel="noopener noreferrer" class="font-semibold text-[#141820] hover:text-[#0070F3] underline"><span id="footer-ig-handle">@kg_installe</span></a></p>
+                </div>
+
+                <div class="space-y-2 text-xs sm:text-sm">
+                    <p class="font-extrabold uppercase tracking-wider text-[11px] text-[#5C5449]">Zone & Mentions</p>
+                    <p>Basé à Paris • Chantiers en France • Urgences 24/7 en Île-de-France.</p>
+                    <p class="text-xs text-[#5C5449]">Prix annoncés à l'avance et devis clair avant intervention.</p>
+                    <div class="pt-1">
+                        <button type="button" onclick="handleProButtonClick()" class="text-xs font-bold text-[#0058C2] hover:underline cursor-pointer">
+                            Accès Espace Pro
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-[#5C5449]">
+                <p id="footer-disclaimer-text" class="font-semibold text-[#141820]">Maquette de présentation — non publiée, non référencée</p>
+                <p>&copy; <span id="year-now"></span> KG INSTALLE</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- BARRE D'ACTION RAPIDE FIXE EN BAS SUR MOBILE -->
+    <div id="mobile-sticky-cta" class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-[#FAF7F2]/95 backdrop-blur-md border-t border-pierre px-3 py-2.5 shadow-2xl">
+        <div class="grid grid-cols-3 gap-2 max-w-md mx-auto">
+            <a id="sticky-urg-call" href="tel:0759089273" class="bg-[#0070F3] hover:bg-[#0058C2] text-white font-extrabold py-2.5 px-2 rounded-xl text-xs text-center shadow transition">
+                Urgence 24/7
+            </a>
+            <a id="sticky-wa-link" href="https://wa.me/33766009703" target="_blank" rel="noopener noreferrer" class="surface-sable hover:bg-[#EAE0D0] text-[#141820] border border-[#D4C7B2] font-bold py-2.5 px-2 rounded-xl text-xs text-center transition">
+                WhatsApp
+            </a>
+            <a href="#contact" class="bg-[#141820] hover:bg-slate-800 text-white font-bold py-2.5 px-2 rounded-xl text-xs text-center transition">
+                Devis
+            </a>
+        </div>
+    </div>
+
+    <!-- MODALE CONNEXION ESPACE PRO -->
+    <div id="pro-login-modal" class="hidden fixed inset-0 z-50 bg-[#141820]/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-[#FAF7F2] border border-pierre rounded-2xl max-w-md w-full p-6 sm:p-7 shadow-2xl modal-enter space-y-5">
+            <div class="flex items-center justify-between border-b border-pierre pb-3">
+                <div class="flex items-center gap-3">
+                    <div data-kg-logo class="w-10 h-10 rounded-full overflow-hidden shrink-0"></div>
+                    <div>
+                        <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#0070F3]">Administration</span>
+                        <h3 class="font-display text-lg font-extrabold text-[#141820]">Espace Pro KG INSTALLE</h3>
+                    </div>
+                </div>
+                <button type="button" onclick="closeModal('pro-login-modal')" aria-label="Fermer" class="text-[#5C5449] hover:text-[#141820] text-2xl font-bold px-2 cursor-pointer">&times;</button>
+            </div>
+
+            <form onsubmit="handleProLoginSubmit(event)" class="space-y-4">
+                <div>
+                    <label for="pro-user" class="block text-xs font-bold uppercase tracking-wider text-[#3B352D] mb-1.5">Identifiant</label>
+                    <input id="pro-user" type="text" required autocomplete="username" placeholder="Identifiant" class="w-full rounded-xl border border-[#D4C7B2] bg-white px-4 py-2.5 text-sm text-[#141820] focus:border-[#0070F3] outline-none">
+                </div>
+                <div>
+                    <label for="pro-pass" class="block text-xs font-bold uppercase tracking-wider text-[#3B352D] mb-1.5">Mot de passe</label>
+                    <input id="pro-pass" type="password" required autocomplete="current-password" placeholder="Mot de passe" class="w-full rounded-xl border border-[#D4C7B2] bg-white px-4 py-2.5 text-sm text-[#141820] focus:border-[#0070F3] outline-none">
+                </div>
+
+                <p id="pro-login-error" class="hidden text-xs font-bold text-red-700 bg-red-50 border border-red-200 rounded-xl px-3.5 py-2.5">
+                    Identifiant ou mot de passe incorrect.
+                </p>
+
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" onclick="closeModal('pro-login-modal')" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-[#5C5449] hover:bg-[#EAE0D0] cursor-pointer">Annuler</button>
+                    <button type="submit" class="px-5 py-2.5 rounded-xl text-sm font-extrabold bg-[#0070F3] hover:bg-[#0058C2] text-white shadow cursor-pointer">Connexion</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODALE DASHBOARD ESPACE PRO (SANS CONFIGURATION SUPABASE) -->
+    <div id="pro-dashboard-modal" class="hidden fixed inset-0 z-50 bg-[#141820]/75 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4 overflow-y-auto">
+        <div class="bg-[#FAF7F2] border border-pierre rounded-2xl max-w-5xl w-full shadow-2xl my-auto max-h-[92vh] flex flex-col overflow-hidden modal-enter">
+            <div class="bg-[#141820] text-[#FAF7F2] px-5 py-4 flex flex-wrap items-center justify-between gap-3 shrink-0">
+                <div>
+                    <h3 class="font-display text-lg sm:text-xl font-extrabold">Espace Pro — KG INSTALLE</h3>
+                    <p id="pro-cloud-indicator" class="text-xs text-sky-300">Connexion Supabase active</p>
+                </div>
+                <div class="flex flex-wrap items-center gap-1.5">
+                    <button type="button" data-pro-tab="content" onclick="switchProTab('content')" class="pro-tab-btn px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer">Infos & Logo</button>
+                    <button type="button" data-pro-tab="services" onclick="switchProTab('services')" class="pro-tab-btn px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer">Prestations</button>
+                    <button type="button" data-pro-tab="gallery" onclick="switchProTab('gallery')" class="pro-tab-btn px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer">Galerie</button>
+                    <button type="button" data-pro-tab="leads" onclick="switchProTab('leads')" class="pro-tab-btn px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer">Devis reçus</button>
+                    <button type="button" onclick="closeModal('pro-dashboard-modal')" aria-label="Fermer" class="text-slate-300 hover:text-white text-2xl font-bold px-2 cursor-pointer">&times;</button>
+                </div>
+            </div>
+
+            <div class="p-5 sm:p-6 overflow-y-auto flex-1 space-y-6">
+                <!-- ONGLET 1 : INFOS & LOGO -->
+                <div id="pro-panel-content" class="space-y-5">
+                    <div class="bg-white rounded-2xl border border-pierre p-5 space-y-4">
+                        <h4 class="font-display font-extrabold text-base text-[#141820]">Logo KG INSTALLE</h4>
+                        <div class="flex flex-col sm:flex-row items-start sm:items-center gap-5">
+                            <div data-kg-logo class="w-24 h-24 rounded-full overflow-hidden border border-pierre shrink-0"></div>
+                            <div class="space-y-2.5 flex-1 w-full">
+                                <label for="pro-logo-file" class="block text-xs font-bold text-[#3B352D]">Importer une image de logo</label>
+                                <input id="pro-logo-file" type="file" accept="image/*" onchange="handleLogoUpload(event)" class="block w-full text-xs text-[#4A433A] file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-[#0070F3] file:text-white hover:file:bg-[#0058C2] cursor-pointer">
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <input id="pro-logo-url" type="url" placeholder="Ou lien URL de logo..." class="flex-1 min-w-[200px] rounded-xl border border-[#D4C7B2] surface-albâtre px-3 py-2 text-xs">
+                                    <button type="button" onclick="applyLogoFromUrl()" class="bg-[#141820] text-white px-3.5 py-2 rounded-xl text-xs font-bold cursor-pointer">Appliquer URL</button>
+                                    <button type="button" onclick="resetDefaultLogo()" class="bg-[#EAE0D0] text-[#141820] px-3.5 py-2 rounded-xl text-xs font-bold cursor-pointer">Logo officiel par défaut</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-2xl border border-pierre p-5 space-y-4">
+                        <h4 class="font-display font-extrabold text-base text-[#141820]">Coordonnées, téléphone, WhatsApp & Instagram</h4>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="cfg-proj-phone" class="block text-xs font-bold text-[#3B352D] mb-1">Téléphone — Projets</label>
+                                <input id="cfg-proj-phone" type="text" class="w-full rounded-xl border border-[#D4C7B2] surface-albâtre px-3.5 py-2.5 text-sm">
+                            </div>
+                            <div>
+                                <label for="cfg-urg-phone" class="block text-xs font-bold text-[#3B352D] mb-1">Téléphone — Dépannage 24/7</label>
+                                <input id="cfg-urg-phone" type="text" class="w-full rounded-xl border border-[#D4C7B2] surface-albâtre px-3.5 py-2.5 text-sm">
+                            </div>
+                            <div>
+                                <label for="cfg-wa-num" class="block text-xs font-bold text-[#3B352D] mb-1">Numéro WhatsApp (format international)</label>
+                                <input id="cfg-wa-num" type="text" placeholder="33766009703" class="w-full rounded-xl border border-[#D4C7B2] surface-albâtre px-3.5 py-2.5 text-sm">
+                            </div>
+                            <div>
+                                <label for="cfg-ig-handle" class="block text-xs font-bold text-[#3B352D] mb-1">Compte Instagram</label>
+                                <input id="cfg-ig-handle" type="text" placeholder="@kg_installe" class="w-full rounded-xl border border-[#D4C7B2] surface-albâtre px-3.5 py-2.5 text-sm">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-2xl border border-pierre p-5 space-y-4">
+                        <h4 class="font-display font-extrabold text-base text-[#141820]">Textes principaux, zones & mentions</h4>
+                        <div>
+                            <label for="cfg-hero-title" class="block text-xs font-bold text-[#3B352D] mb-1">Titre principal</label>
+                            <input id="cfg-hero-title" type="text" class="w-full rounded-xl border border-[#D4C7B2] surface-albâtre px-3.5 py-2.5 text-sm">
+                        </div>
+                        <div>
+                            <label for="cfg-hero-sub" class="block text-xs font-bold text-[#3B352D] mb-1">Présentation générale</label>
+                            <textarea id="cfg-hero-sub" rows="3" class="w-full rounded-xl border border-[#D4C7B2] surface-albâtre px-3.5 py-2.5 text-sm"></textarea>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="cfg-zones-summary" class="block text-xs font-bold text-[#3B352D] mb-1">Cadence & zones d'intervention</label>
+                                <textarea id="cfg-zones-summary" rows="3" class="w-full rounded-xl border border-[#D4C7B2] surface-albâtre px-3.5 py-2.5 text-sm"></textarea>
+                            </div>
+                            <div>
+                                <label for="cfg-cities-list" class="block text-xs font-bold text-[#3B352D] mb-1">Villes citées</label>
+                                <textarea id="cfg-cities-list" rows="3" class="w-full rounded-xl border border-[#D4C7B2] surface-albâtre px-3.5 py-2.5 text-sm"></textarea>
+                            </div>
+                        </div>
+                        <div>
+                            <label for="cfg-disclaimer" class="block text-xs font-bold text-[#3B352D] mb-1">Mention de pied de page</label>
+                            <input id="cfg-disclaimer" type="text" class="w-full rounded-xl border border-[#D4C7B2] surface-albâtre px-3.5 py-2.5 text-sm">
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap justify-between items-center gap-3 pt-1">
+                        <button type="button" onclick="resetAllDefaultContent()" class="bg-[#EAE0D0] hover:bg-[#DFD5C5] text-[#141820] px-4 py-2.5 rounded-xl text-xs font-bold cursor-pointer">
+                            Réinitialiser les textes par défaut
+                        </button>
+                        <button type="button" onclick="saveProContentChanges()" class="bg-[#0070F3] hover:bg-[#0058C2] text-white px-6 py-3 rounded-xl text-sm font-extrabold shadow cursor-pointer">
+                            Enregistrer sur le site & Supabase
+                        </button>
+                    </div>
+                </div>
+
+                <!-- ONGLET 2 : PRESTATIONS -->
+                <div id="pro-panel-services" class="hidden space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <h4 class="font-display font-extrabold text-base text-[#141820]">Activités et prestations</h4>
+                        <button type="button" onclick="openServiceEditorModal(null)" class="bg-[#0070F3] hover:bg-[#0058C2] text-white px-4 py-2 rounded-xl text-xs font-bold cursor-pointer">+ Nouvelle activité / prestation</button>
+                    </div>
+
+                    <!-- Formulaire d'ajout rapide d'une activité ou prestation dans l'Espace Pro -->
+                    <form onsubmit="handleQuickAddService(event)" class="bg-white rounded-2xl border border-pierre p-4 space-y-3 shadow-sm">
+                        <p class="text-xs font-extrabold uppercase tracking-wider text-[#0058C2]">Ajouter rapidement une activité ou prestation</p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div>
+                                <label for="quick-srv-title" class="block text-[11px] font-bold text-[#3B352D] mb-1">Titre de l'activité / prestation *</label>
+                                <input id="quick-srv-title" type="text" required placeholder="Ex. : Pose de vitrines et signalétique" class="w-full rounded-xl border border-[#D4C7B2] surface-albâtre px-3.5 py-2 text-xs text-[#141820] focus:border-[#0070F3] focus:bg-white outline-none">
+                            </div>
+                            <div>
+                                <label for="quick-srv-tag" class="block text-[11px] font-bold text-[#3B352D] mb-1">Catégorie / Badge</label>
+                                <input id="quick-srv-tag" type="text" placeholder="Ex. : Boutique / Agencement" class="w-full rounded-xl border border-[#D4C7B2] surface-albâtre px-3.5 py-2 text-xs text-[#141820] focus:border-[#0070F3] focus:bg-white outline-none">
+                            </div>
+                        </div>
+                        <div>
+                            <label for="quick-srv-desc" class="block text-[11px] font-bold text-[#3B352D] mb-1">Description *</label>
+                            <textarea id="quick-srv-desc" rows="2" required placeholder="Décrivez la prestation proposée..." class="w-full rounded-xl border border-[#D4C7B2] surface-albâtre px-3.5 py-2 text-xs text-[#141820] focus:border-[#0070F3] focus:bg-white outline-none"></textarea>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div>
+                                <label for="quick-srv-points" class="block text-[11px] font-bold text-[#3B352D] mb-1">Points clés (séparés par des virgules)</label>
+                                <input id="quick-srv-points" type="text" placeholder="Point 1, Point 2, Point 3" class="w-full rounded-xl border border-[#D4C7B2] surface-albâtre px-3.5 py-2 text-xs text-[#141820] focus:border-[#0070F3] focus:bg-white outline-none">
+                            </div>
+                            <div>
+                                <label for="quick-srv-image" class="block text-[11px] font-bold text-[#3B352D] mb-1">URL photo (optionnel)</label>
+                                <input id="quick-srv-image" type="url" placeholder="https://..." class="w-full rounded-xl border border-[#D4C7B2] surface-albâtre px-3.5 py-2 text-xs text-[#141820] focus:border-[#0070F3] focus:bg-white outline-none">
+                            </div>
+                        </div>
+                        <div class="flex justify-end">
+                            <button type="submit" class="bg-[#0070F3] hover:bg-[#0058C2] text-white px-4 py-2 rounded-xl text-xs font-extrabold shadow cursor-pointer">
+                                Ajouter au site
+                            </button>
+                        </div>
+                    </form>
+
+                    <div id="pro-services-manager" class="space-y-3"></div>
+                </div>
+
+                <!-- ONGLET 3 : GALERIE -->
+                <div id="pro-panel-gallery" class="hidden space-y-4">
+                    <div class="flex items-center justify-between">
+                        <h4 class="font-display font-extrabold text-base text-[#141820]">Galerie photos & références (Bocage, Mellow Yellow, Eram...)</h4>
+                        <button type="button" onclick="openGalleryEditorModal(null)" class="bg-[#0070F3] hover:bg-[#0058C2] text-white px-4 py-2 rounded-xl text-xs font-bold cursor-pointer">+ Ajouter une photo</button>
+                    </div>
+                    <div id="pro-gallery-manager" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+                </div>
+
+                <!-- ONGLET 4 : DEVIS REÇUS -->
+                <div id="pro-panel-leads" class="hidden space-y-4">
+                    <div class="flex items-center justify-between">
+                        <h4 class="font-display font-extrabold text-base text-[#141820]">Demandes reçues</h4>
+                        <button type="button" onclick="refreshLeadsFromCloud()" class="bg-white border border-[#D4C7B2] hover:bg-[#EAE0D0] text-[#141820] px-3.5 py-1.5 rounded-xl text-xs font-bold cursor-pointer">Actualiser</button>
+                    </div>
+                    <div id="pro-leads-manager" class="space-y-3"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODALE ÉDITION PRESTATION -->
+    <div id="service-editor-modal" class="hidden fixed inset-0 z-50 bg-[#141820]/75 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-[#FAF7F2] border border-pierre rounded-2xl max-w-lg w-full p-6 shadow-2xl modal-enter space-y-4 my-auto">
+            <h3 id="service-modal-title" class="font-display text-lg font-extrabold text-[#141820]">Prestation</h3>
+            <input type="hidden" id="srv-edit-id">
+            <div>
+                <label for="srv-edit-title" class="block text-xs font-bold text-[#3B352D] mb-1">Titre *</label>
+                <input id="srv-edit-title" type="text" class="w-full rounded-xl border border-[#D4C7B2] bg-white px-3.5 py-2 text-sm">
+            </div>
+            <div>
+                <label for="srv-edit-tag" class="block text-xs font-bold text-[#3B352D] mb-1">Catégorie / Badge</label>
+                <input id="srv-edit-tag" type="text" class="w-full rounded-xl border border-[#D4C7B2] bg-white px-3.5 py-2 text-sm">
+            </div>
+            <div>
+                <label for="srv-edit-desc" class="block text-xs font-bold text-[#3B352D] mb-1">Description *</label>
+                <textarea id="srv-edit-desc" rows="3" class="w-full rounded-xl border border-[#D4C7B2] bg-white px-3.5 py-2 text-sm"></textarea>
+            </div>
+            <div>
+                <label for="srv-edit-points" class="block text-xs font-bold text-[#3B352D] mb-1">Points clés (un point par ligne)</label>
+                <textarea id="srv-edit-points" rows="3" class="w-full rounded-xl border border-[#D4C7B2] bg-white px-3.5 py-2 text-sm"></textarea>
+            </div>
+            <div>
+                <label for="srv-edit-photo-file" class="block text-xs font-bold text-[#3B352D] mb-1">Photo (fichier ou URL)</label>
+                <input id="srv-edit-photo-file" type="file" accept="image/*" onchange="handleModalPhotoFile(event, 'srv-edit-photo-url')" class="block w-full text-xs mb-2 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-[#0070F3] file:text-white cursor-pointer">
+                <input id="srv-edit-photo-url" type="url" placeholder="https://..." class="w-full rounded-xl border border-[#D4C7B2] bg-white px-3.5 py-2 text-xs">
+            </div>
+            <div class="flex justify-end gap-2 pt-2">
+                <button type="button" onclick="closeModal('service-editor-modal')" class="px-4 py-2 rounded-xl text-xs font-bold text-[#5C5449] hover:bg-[#EAE0D0] cursor-pointer">Annuler</button>
+                <button type="button" onclick="saveServiceFromModal()" class="px-5 py-2 rounded-xl text-xs font-extrabold bg-[#0070F3] hover:bg-[#0058C2] text-white cursor-pointer">Enregistrer</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODALE ÉDITION GALERIE -->
+    <div id="gallery-editor-modal" class="hidden fixed inset-0 z-50 bg-[#141820]/75 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-[#FAF7F2] border border-pierre rounded-2xl max-w-lg w-full p-6 shadow-2xl modal-enter space-y-4 my-auto">
+            <h3 id="gallery-modal-title" class="font-display text-lg font-extrabold text-[#141820]">Photo de réalisation</h3>
+            <input type="hidden" id="gal-edit-id">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                    <label for="gal-edit-brand" class="block text-xs font-bold text-[#3B352D] mb-1">Enseigne / Référence *</label>
+                    <input id="gal-edit-brand" type="text" placeholder="Ex. : Bocage" class="w-full rounded-xl border border-[#D4C7B2] bg-white px-3.5 py-2 text-sm">
+                </div>
+                <div>
+                    <label for="gal-edit-city" class="block text-xs font-bold text-[#3B352D] mb-1">Ville *</label>
+                    <input id="gal-edit-city" type="text" placeholder="Ex. : Grenoble" class="w-full rounded-xl border border-[#D4C7B2] bg-white px-3.5 py-2 text-sm">
+                </div>
+            </div>
+            <div>
+                <label for="gal-edit-caption" class="block text-xs font-bold text-[#3B352D] mb-1">Description de l'installation *</label>
+                <textarea id="gal-edit-caption" rows="2" class="w-full rounded-xl border border-[#D4C7B2] bg-white px-3.5 py-2 text-sm"></textarea>
+            </div>
+            <div>
+                <label for="gal-edit-photo-file" class="block text-xs font-bold text-[#3B352D] mb-1">Importer une photo ou coller une URL</label>
+                <input id="gal-edit-photo-file" type="file" accept="image/*" onchange="handleModalPhotoFile(event, 'gal-edit-photo-url')" class="block w-full text-xs mb-2 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-[#0070F3] file:text-white cursor-pointer">
+                <input id="gal-edit-photo-url" type="url" placeholder="https://..." class="w-full rounded-xl border border-[#D4C7B2] bg-white px-3.5 py-2 text-xs">
+            </div>
+            <div class="flex justify-end gap-2 pt-2">
+                <button type="button" onclick="closeModal('gallery-editor-modal')" class="px-4 py-2 rounded-xl text-xs font-bold text-[#5C5449] hover:bg-[#EAE0D0] cursor-pointer">Annuler</button>
+                <button type="button" onclick="saveGalleryFromModal()" class="px-5 py-2 rounded-xl text-xs font-extrabold bg-[#0070F3] hover:bg-[#0058C2] text-white cursor-pointer">Enregistrer</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODALE ÉDITION RAPIDE TEXTE -->
+    <div id="quick-text-modal" class="hidden fixed inset-0 z-50 bg-[#141820]/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-[#FAF7F2] border border-pierre rounded-2xl max-w-lg w-full p-6 shadow-2xl modal-enter space-y-4">
+            <h3 id="quick-text-title" class="font-display text-lg font-extrabold text-[#141820]">Modifier le texte</h3>
+            <label for="quick-text-area" class="sr-only">Texte</label>
+            <textarea id="quick-text-area" rows="4" class="w-full rounded-xl border border-[#D4C7B2] bg-white px-3.5 py-2.5 text-sm"></textarea>
+            <div class="flex justify-end gap-2">
+                <button type="button" onclick="closeModal('quick-text-modal')" class="px-4 py-2 rounded-xl text-xs font-bold text-[#5C5449] hover:bg-[#EAE0D0] cursor-pointer">Annuler</button>
+                <button type="button" onclick="saveQuickText()" class="px-5 py-2 rounded-xl text-xs font-extrabold bg-[#0070F3] hover:bg-[#0058C2] text-white cursor-pointer">Enregistrer</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFICATION -->
+    <div id="toast-box" class="hidden fixed bottom-5 right-5 z-50 bg-[#141820] text-[#FAF7F2] text-xs sm:text-sm font-semibold px-4 py-3 rounded-xl shadow-2xl border border-slate-700 modal-enter"></div>
+
+    <script>
+        // =========================================================================
+        // CONFIGURATION SUPABASE & IDENTIFIANTS ESPACE PRO
+        // =========================================================================
+        const SUPABASE_URL = 'https://pjpfwyxgvaurwhnxzqmg.supabase.co';
+        const SUPABASE_ANON_KEY = 'sb_publishable_hRJY2-E3TEGI4hh08IidJA_jTKdgsh9';
+        const TABLE_CONFIG = 'kg_site_config';
+        const TABLE_DEVIS = 'kg_demandes';
+
+        const PRO_AUTH = {
+            user: 'Kousseila15',
+            pass: 'Koukou2026kg'
+        };
+
+        const SESSION_STORAGE_KEY = 'kg_installe_pro_session_v3';
+        const LOCAL_CONFIG_KEY = 'kg_installe_config_cache_v3';
+        const LOCAL_LEADS_KEY = 'kg_installe_leads_cache_v3';
+
+        // Logo SVG officiel KG (disque noir, anneau bleu électrique + chrome argenté, K bleu et G argent)
+        const KG_LOGO_SVG = `
+            <svg viewBox="0 0 240 240" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Logo KG">
+                <defs>
+                    <radialGradient id="kgBgGlow" cx="50%" cy="45%" r="55%">
+                        <stop offset="0%" stop-color="#111827"/>
+                        <stop offset="70%" stop-color="#060911"/>
+                        <stop offset="100%" stop-color="#020307"/>
+                    </radialGradient>
+                    <linearGradient id="kgBlueRing" x1="15%" y1="10%" x2="90%" y2="90%">
+                        <stop offset="0%" stop-color="#0050C8"/>
+                        <stop offset="45%" stop-color="#0088FF"/>
+                        <stop offset="75%" stop-color="#66D0FF"/>
+                        <stop offset="100%" stop-color="#0044AA"/>
+                    </linearGradient>
+                    <linearGradient id="kgSilverRing" x1="10%" y1="15%" x2="85%" y2="85%">
+                        <stop offset="0%" stop-color="#64748B"/>
+                        <stop offset="35%" stop-color="#F8FAFC"/>
+                        <stop offset="65%" stop-color="#94A3B8"/>
+                        <stop offset="100%" stop-color="#E2E8F0"/>
+                    </linearGradient>
+                    <linearGradient id="kgLetterBlue" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#38BDF8"/>
+                        <stop offset="35%" stop-color="#0070F3"/>
+                        <stop offset="80%" stop-color="#0047B3"/>
+                        <stop offset="100%" stop-color="#002B70"/>
+                    </linearGradient>
+                    <linearGradient id="kgLetterSilver" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#FFFFFF"/>
+                        <stop offset="40%" stop-color="#CBD5E1"/>
+                        <stop offset="75%" stop-color="#64748B"/>
+                        <stop offset="100%" stop-color="#F1F5F9"/>
+                    </linearGradient>
+                    <radialGradient id="kgFlare" cx="50%" cy="50%" r="50%">
+                        <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.95"/>
+                        <stop offset="35%" stop-color="#7DD3FC" stop-opacity="0.55"/>
+                        <stop offset="100%" stop-color="#0070F3" stop-opacity="0"/>
+                    </radialGradient>
+                </defs>
+                <circle cx="120" cy="120" r="118" fill="url(#kgBgGlow)"/>
+                <circle cx="120" cy="120" r="109" fill="none" stroke="url(#kgBlueRing)" stroke-width="5.5"/>
+                <circle cx="120" cy="120" r="101" fill="none" stroke="url(#kgSilverRing)" stroke-width="3.2"/>
+                <circle cx="120" cy="120" r="95" fill="none" stroke="#0B1220" stroke-width="4"/>
+                <g stroke="#030712" stroke-width="3" stroke-linejoin="round">
+                    <path d="M44 54 H72 V107 L116 54 H149 L101 110 L152 184 H119 L82 128 L72 140 V184 H44 Z" fill="url(#kgLetterBlue)"/>
+                    <path d="M104 114 L154 68 H184 L134 114 L188 166 H158 Z" fill="url(#kgLetterSilver)"/>
+                    <path d="M142 114 L196 114 L196 184 H172 V173 C163 181 151 185 138 185 C118 185 106 174 106 156 C106 138 120 128 142 128 H170 V135 H143 C133 135 129 141 129 149 C129 158 135 164 146 164 C158 164 167 157 170 147 V135 H196 V114 Z" fill="url(#kgLetterSilver)"/>
+                </g>
+                <ellipse cx="182" cy="40" rx="22" ry="10" transform="rotate(-28 182 40)" fill="url(#kgFlare)"/>
+                <line x1="164" y1="48" x2="200" y2="32" stroke="#E0F2FE" stroke-width="1.8" stroke-linecap="round" opacity="0.9"/>
+            </svg>
+        `;
+
+        const DEFAULT_STATE = {
+            customLogo: '',
+            projectPhone: '07 66 00 97 03',
+            emergencyPhone: '07 59 08 92 73',
+            whatsappNumber: '33766009703',
+            instagramHandle: '@kg_installe',
+            heroBadge: 'Basé à Paris • Installations en France • Urgences 24/7 Île-de-France',
+            heroTitle: 'Aménagement de boutiques et dépannage d\'urgence 24/7',
+            heroSubtitle: 'KG INSTALLE (@kg_installe) accompagne les boutiques, commerces et locaux de l\'agencement intérieur aux finitions prêtes pour l\'ouverture, avec un seul interlocuteur, et assure les dépannages d\'urgence 24h/24 et 7j/7 en Île-de-France.',
+            emergency: {
+                title: 'Dépannage d\'urgence 24h/24 et 7j/7 en Île-de-France',
+                description: 'Intervention rapide de jour comme de nuit en Île-de-France pour vos urgences du quotidien et des locaux professionnels.',
+                card1: 'Intervention en cas de porte claquée ou de perte de clé, avec remise en accès soignée.',
+                card2: 'Débouchage rapide de toilettes et rétablissement de l\'évacuation dans les meilleurs délais.',
+                card3: 'Recherche et résolution de panne, court-circuit, prises défectueuses ou problème de tableau électrique.',
+                transparencyNote: 'Aucun tarif chiffré n\'est affiché sur le site : nous appliquons des prix annoncés à l\'avance et un devis clair avant intervention.'
+            },
+            zonesSummary: 'Basée à Paris, l\'équipe réalise les dépannages d\'urgence en Île-de-France et déploie les installations et chantiers de boutiques partout en France. Cinq boutiques ont notamment été installées en une semaine.',
+            citiesListText: 'Grenoble • Strasbourg • Bègles • Labège • Dijon • Bordeaux • Saint-Denis • Paris & Île-de-France',
+            footerDisclaimer: 'Maquette de présentation — non publiée, non référencée',
+            services: [
+                {
+                    id: 'srv-amenagement',
+                    tag: 'Boutiques & Commerces',
+                    title: 'Aménagement intérieur de boutiques, commerces et locaux',
+                    description: 'Agencement, mobilier et installation des espaces intérieurs pensés pour valoriser vos produits et fluidifier le parcours client.',
+                    points: [
+                        'Agencement complet et pose de mobilier commercial',
+                        'Installation des espaces d\'accueil, vente et réserve',
+                        'Déploiement en France, dont cinq boutiques installées en une semaine'
+                    ],
+                    image: 'https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=900&q=80'
+                },
+                {
+                    id: 'srv-tce',
+                    tag: 'Un seul interlocuteur',
+                    title: 'Travaux tous corps d\'état',
+                    description: 'Électricité, plomberie et rénovation coordonnés par un seul interlocuteur afin de simplifier le suivi et respecter le planning.',
+                    points: [
+                        'Électricité, plomberie et rénovation intérieure',
+                        'Coordination centralisée avec un interlocuteur unique',
+                        'Suivi rigoureux jusqu\'à la remise des clés'
+                    ],
+                    image: 'https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=900&q=80'
+                },
+                {
+                    id: 'srv-reseaux',
+                    tag: 'Connectivité & Encaissement',
+                    title: 'Informatique et réseaux',
+                    description: 'Préparation technique et connectivité de vos points de vente pour une mise en service fiable dès l\'ouverture.',
+                    points: [
+                        'Tirage de câbles RJ45',
+                        'Installation de bornes Wi-Fi',
+                        'Équipement de points de vente'
+                    ],
+                    image: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=900&q=80'
+                },
+                {
+                    id: 'srv-finitions',
+                    tag: 'Prêt pour l\'ouverture',
+                    title: 'Finitions soignées',
+                    description: 'Un rendu soigné, propre et détaillé pour que votre boutique soit prête pour l\'ouverture à la date prévue.',
+                    points: [
+                        'Ajustements et finitions visuelles soignées',
+                        'Vérification des équipements et espaces',
+                        'Rendu prêt pour l\'ouverture de la boutique'
+                    ],
+                    image: 'https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=900&q=80'
+                }
+            ],
+            gallery: [
+                {
+                    id: 'gal-bocage-grenoble',
+                    brand: 'Bocage',
+                    city: 'Grenoble',
+                    caption: 'Aménagement et installation boutique Bocage à Grenoble',
+                    image: 'https://images.unsplash.com/photo-1567401893414-76b7b1e5a7a5?auto=format&fit=crop&w=900&q=80'
+                },
+                {
+                    id: 'gal-mellow-strasbourg',
+                    brand: 'Mellow Yellow',
+                    city: 'Strasbourg',
+                    caption: 'Installation et agencement Mellow Yellow à Strasbourg',
+                    image: 'https://images.unsplash.com/photo-1555529669-e69e7aa0ba9a?auto=format&fit=crop&w=900&q=80'
+                },
+                {
+                    id: 'gal-eram-begles',
+                    brand: 'Eram',
+                    city: 'Bègles & Labège',
+                    caption: 'Déploiement et finitions Eram (Bègles, Labège)',
+                    image: 'https://images.unsplash.com/photo-1604719312566-8912e9227c6a?auto=format&fit=crop&w=900&q=80'
+                }
+            ]
+        };
+
+        let appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
+        let leadsState = [];
+        let isProLoggedIn = false;
+        let currentQuickEditPath = null;
+        let isSubmittingLead = false;
+        let toastTimeout = null;
+
+        function mergeAppState(incoming) {
+            if (!incoming || typeof incoming !== 'object') return;
+            appState = {
+                ...JSON.parse(JSON.stringify(DEFAULT_STATE)),
+                ...incoming,
+                emergency: {
+                    ...DEFAULT_STATE.emergency,
+                    ...(incoming.emergency || {})
+                },
+                services: Array.isArray(incoming.services) && incoming.services.length > 0
+                    ? incoming.services
+                    : JSON.parse(JSON.stringify(DEFAULT_STATE.services)),
+                gallery: Array.isArray(incoming.gallery) && incoming.gallery.length > 0
+                    ? incoming.gallery
+                    : JSON.parse(JSON.stringify(DEFAULT_STATE.gallery))
+            };
+        }
+
+        function loadLocalCache() {
+            try {
+                const rawCfg = localStorage.getItem(LOCAL_CONFIG_KEY);
+                if (rawCfg) mergeAppState(JSON.parse(rawCfg));
+                const rawLeads = localStorage.getItem(LOCAL_LEADS_KEY);
+                if (rawLeads) {
+                    const parsed = JSON.parse(rawLeads);
+                    if (Array.isArray(parsed)) leadsState = parsed;
+                }
+            } catch (e) {}
+        }
+
+        function saveLocalCache() {
+            try {
+                localStorage.setItem(LOCAL_CONFIG_KEY, JSON.stringify(appState));
+                localStorage.setItem(LOCAL_LEADS_KEY, JSON.stringify(leadsState));
+            } catch (e) {}
+        }
+
+        function getSupabaseHeaders(extra = {}) {
+            return {
+                'apikey': SUPABASE_ANON_KEY,
+                'Authorization': `Bearer ${SUPABASE_ANON_KEY}`,
+                ...extra
+            };
+        }
+
+        async function fetchSupabaseConfig() {
+            const url = `${SUPABASE_URL}/rest/v1/${TABLE_CONFIG}?id=eq.main&select=data`;
+            const res = await fetch(url, {
+                method: 'GET',
+                headers: getSupabaseHeaders({ 'Cache-Control': 'no-cache' })
+            });
+            if (!res.ok) {
+                const err = new Error(`HTTP ${res.status}`);
+                err.status = res.status;
+                throw err;
+            }
+            const rows = await res.json();
+            if (Array.isArray(rows) && rows.length > 0 && rows[0].data) {
+                return rows[0].data;
+            }
+            return null;
+        }
+
+        async function saveSupabaseConfig(payloadObj) {
+            const patchUrl = `${SUPABASE_URL}/rest/v1/${TABLE_CONFIG}?id=eq.main`;
+            const patchRes = await fetch(patchUrl, {
+                method: 'PATCH',
+                headers: getSupabaseHeaders({
+                    'Content-Type': 'application/json',
+                    'Prefer': 'return=representation'
+                }),
+                body: JSON.stringify({
+                    data: payloadObj,
+                    updated_at: new Date().toISOString()
+                })
+            });
+            if (patchRes.ok) {
+                const updated = await patchRes.json();
+                if (Array.isArray(updated) && updated.length > 0) return true;
+            }
+
+            const upsertUrl = `${SUPABASE_URL}/rest/v1/${TABLE_CONFIG}?on_conflict=id`;
+            const postRes = await fetch(upsertUrl, {
+                method: 'POST',
+                headers: getSupabaseHeaders({
+                    'Content-Type': 'application/json',
+                    'Prefer': 'resolution=merge-duplicates,return=minimal'
+                }),
+                body: JSON.stringify([{
+                    id: 'main',
+                    data: payloadObj,
+                    updated_at: new Date().toISOString()
+                }])
+            });
+            if (!postRes.ok) {
+                const err = new Error(`HTTP ${postRes.status}`);
+                err.status = postRes.status;
+                throw err;
+            }
+            return true;
+        }
+
+        async function fetchSupabaseLeads() {
+            const url = `${SUPABASE_URL}/rest/v1/${TABLE_DEVIS}?select=*&order=created_at.desc`;
+            const res = await fetch(url, {
+                method: 'GET',
+                headers: getSupabaseHeaders({ 'Cache-Control': 'no-cache' })
+            });
+            if (!res.ok) {
+                const err = new Error(`HTTP ${res.status}`);
+                err.status = res.status;
+                throw err;
+            }
+            const rows = await res.json();
+            return Array.isArray(rows) ? rows.map(r => ({
+                id: r.id,
+                name: r.nom || r.name || '',
+                phone: r.telephone || r.phone || '',
+                category: r.type_demande || r.prestation || r.category || '',
+                city: r.ville || r.city || '',
+                message: r.message || '',
+                date: r.created_at ? new Date(r.created_at).toLocaleDateString('fr-FR', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : ''
+            })) : [];
+        }
+
+        async function insertSupabaseLead(lead) {
+            const url = `${SUPABASE_URL}/rest/v1/${TABLE_DEVIS}`;
+            const res = await fetch(url, {
+                method: 'POST',
+                headers: getSupabaseHeaders({
+                    'Content-Type': 'application/json',
+                    'Prefer': 'return=minimal'
+                }),
+                body: JSON.stringify([{
+                    type_demande: lead.category,
+                    nom: lead.name,
+                    telephone: lead.phone,
+                    ville: lead.city,
+                    message: lead.message
+                }])
+            });
+            if (!res.ok) {
+                const err = new Error(`HTTP ${res.status}`);
+                err.status = res.status;
+                throw err;
+            }
+            return true;
+        }
+
+        async function deleteSupabaseLead(leadId) {
+            const url = `${SUPABASE_URL}/rest/v1/${TABLE_DEVIS}?id=eq.${encodeURIComponent(leadId)}`;
+            const res = await fetch(url, {
+                method: 'DELETE',
+                headers: getSupabaseHeaders()
+            });
+            if (!res.ok) {
+                const err = new Error(`HTTP ${res.status}`);
+                err.status = res.status;
+                throw err;
+            }
+            return true;
+        }
+
+        async function syncWithSupabaseOnBoot() {
+            let cloudOk = false;
+            try {
+                const remoteCfg = await fetchSupabaseConfig();
+                if (remoteCfg && Object.keys(remoteCfg).length > 0) {
+                    mergeAppState(remoteCfg);
+                    saveLocalCache();
+                    renderAll();
+                } else {
+                    await saveSupabaseConfig(appState);
+                }
+                cloudOk = true;
+            } catch (e) {
+                cloudOk = false;
+            }
+
+            try {
+                const remoteLeads = await fetchSupabaseLeads();
+                if (Array.isArray(remoteLeads) && remoteLeads.length > 0) {
+                    leadsState = remoteLeads;
+                    saveLocalCache();
+                    updateLeadCounters();
+                }
+            } catch (e) {}
+
+            updateCloudStatusBadge(cloudOk);
+        }
+
+        function updateCloudStatusBadge(isConnected) {
+            const barStatus = document.getElementById('pro-sync-status');
+            const modalInd = document.getElementById('pro-cloud-indicator');
+            if (isConnected) {
+                if (barStatus) barStatus.textContent = 'Connecté à Supabase';
+                if (modalInd) modalInd.textContent = 'Connecté à Supabase • Modifications enregistrées en ligne';
+            } else {
+                if (barStatus) barStatus.textContent = 'Sauvegarde locale active';
+                if (modalInd) modalInd.textContent = 'Mode local actif • Vérifiez vos tables Supabase si besoin';
+            }
+        }
+
+        async function persistState(notifyMsg = 'Enregistré avec succès.') {
+            saveLocalCache();
+            renderAll();
+            try {
+                await saveSupabaseConfig(appState);
+                updateCloudStatusBadge(true);
+                showToast(notifyMsg);
+            } catch (e) {
+                updateCloudStatusBadge(false);
+                showToast('Enregistré localement sur cet appareil.');
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            const yearEl = document.getElementById('year-now');
+            if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+            loadLocalCache();
+            restoreProSession();
+            renderAll();
+            await syncWithSupabaseOnBoot();
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                ['pro-login-modal', 'pro-dashboard-modal', 'service-editor-modal', 'gallery-editor-modal', 'quick-text-modal']
+                    .forEach(id => closeModal(id));
+            }
+        });
+
+        function restoreProSession() {
+            try {
+                if (sessionStorage.getItem(SESSION_STORAGE_KEY) === 'active') {
+                    activateProUI();
+                }
+            } catch (e) {}
+        }
+
+        function activateProUI() {
+            isProLoggedIn = true;
+            document.body.classList.add('pro-mode');
+            document.getElementById('pro-btn-label').textContent = 'Espace Pro (Actif)';
+        }
+
+        window.handleProButtonClick = function() {
+            if (isProLoggedIn) {
+                openProDashboard('services');
+                return;
+            }
+            document.getElementById('pro-login-error').classList.add('hidden');
+            document.getElementById('pro-user').value = '';
+            document.getElementById('pro-pass').value = '';
+            openModal('pro-login-modal');
+            setTimeout(() => document.getElementById('pro-user').focus(), 50);
+        };
+
+        window.handleProLoginSubmit = function(event) {
+            event.preventDefault();
+            const u = document.getElementById('pro-user').value.trim();
+            const p = document.getElementById('pro-pass').value.trim();
+            if (u === PRO_AUTH.user && p === PRO_AUTH.pass) {
+                try { sessionStorage.setItem(SESSION_STORAGE_KEY, 'active'); } catch (e) {}
+                activateProUI();
+                closeModal('pro-login-modal');
+                showToast('Bienvenue dans l\'Espace Pro KG INSTALLE.');
+                openProDashboard('services');
+            } else {
+                document.getElementById('pro-login-error').classList.remove('hidden');
+            }
+        };
+
+        window.logoutPro = function() {
+            isProLoggedIn = false;
+            try { sessionStorage.removeItem(SESSION_STORAGE_KEY); } catch (e) {}
+            document.body.classList.remove('pro-mode');
+            document.getElementById('pro-btn-label').textContent = 'Espace Pro';
+            closeModal('pro-dashboard-modal');
+            showToast('Déconnecté de l\'Espace Pro.');
+        };
+
+        function renderAllLogos() {
+            const customLogo = appState && appState.customLogo ? String(appState.customLogo).trim() : '';
+            document.querySelectorAll('[data-kg-logo]').forEach(slot => {
+                if (customLogo) {
+                    slot.innerHTML = `<img src="${escapeAttr(customLogo)}" alt="Logo KG INSTALLE" onerror="handleImgError(this)" class="w-full h-full object-cover">`;
+                } else {
+                    slot.innerHTML = KG_LOGO_SVG;
+                }
+            });
+        }
+
+        function setTextSafe(id, value) {
+            const el = document.getElementById(id);
+            if (el) el.textContent = value == null ? '' : String(value);
+        }
+
+        function setHrefSafe(id, href) {
+            const el = document.getElementById(id);
+            if (el) el.href = href;
+        }
+
+        function renderAll() {
+            renderAllLogos();
+
+            const projTelClean = (appState.projectPhone || '07 66 00 97 03').replace(/[^\d+]/g, '');
+            const urgTelClean = (appState.emergencyPhone || '07 59 08 92 73').replace(/[^\d+]/g, '');
+            const waClean = (appState.whatsappNumber || '33766009703').replace(/[^\d]/g, '');
+            const igHandle = appState.instagramHandle || '@kg_installe';
+            const igSlug = igHandle.replace(/^@/, '') || 'kg_installe';
+
+            // Header & Hero
+            setTextSafe('header-ig-badge', igHandle);
+            setTextSafe('hero-badge-text', appState.heroBadge);
+            setTextSafe('hero-title-text', appState.heroTitle);
+            setTextSafe('hero-subtitle-text', appState.heroSubtitle);
+
+            setTextSafe('hero-project-phone', appState.projectPhone);
+            setHrefSafe('hero-project-call', 'tel:' + projTelClean);
+            const heroWaText = "Bonjour " + igHandle + ", j'ai un projet d'aménagement / installation.";
+            setHrefSafe('hero-wa-btn', 'https://wa.me/' + waClean + '?text=' + encodeURIComponent(heroWaText));
+
+            // Dépannage 24/7
+            setTextSafe('urg-title-text', appState.emergency.title);
+            setTextSafe('urg-desc-text', appState.emergency.description);
+            setTextSafe('urg-phone-display', appState.emergencyPhone);
+            setTextSafe('topbar-emergency-phone', appState.emergencyPhone);
+            setHrefSafe('topbar-emergency-link', 'tel:' + urgTelClean);
+            setHrefSafe('urg-call-btn', 'tel:' + urgTelClean);
+            const urgWaText = "Bonjour " + igHandle + ", j'ai besoin d'un dépannage d'urgence en Île-de-France.";
+            setHrefSafe('urg-wa-btn', 'https://wa.me/' + waClean + '?text=' + encodeURIComponent(urgWaText));
+            setHrefSafe('sticky-urg-call', 'tel:' + urgTelClean);
+            setHrefSafe('sticky-wa-link', 'https://wa.me/' + waClean + '?text=' + encodeURIComponent(urgWaText));
+            setTextSafe('urg-card-1-text', appState.emergency.card1);
+            setTextSafe('urg-card-2-text', appState.emergency.card2);
+            setTextSafe('urg-card-3-text', appState.emergency.card3);
+            setTextSafe('urg-transparency-text', appState.emergency.transparencyNote);
+
+            // Zones & Références
+            setTextSafe('zones-summary-text', appState.zonesSummary);
+            setTextSafe('cities-list-text', appState.citiesListText);
+
+            // Contact & Footer
+            setTextSafe('contact-ig-label', igHandle);
+            setTextSafe('contact-proj-phone', appState.projectPhone);
+            setHrefSafe('contact-proj-link', 'tel:' + projTelClean);
+            setTextSafe('contact-urg-phone', appState.emergencyPhone);
+            setHrefSafe('contact-urg-link', 'tel:' + urgTelClean);
+            const contactWaText = "Bonjour " + igHandle + ", je souhaite vous contacter.";
+            setHrefSafe('contact-wa-link', 'https://wa.me/' + waClean + '?text=' + encodeURIComponent(contactWaText));
+            setHrefSafe('contact-ig-link', 'https://www.instagram.com/' + igSlug + '/');
+
+            setTextSafe('footer-ig-text', igHandle);
+            setTextSafe('footer-ig-handle', igHandle);
+            setTextSafe('footer-proj-phone', appState.projectPhone);
+            setHrefSafe('footer-proj-link', 'tel:' + projTelClean);
+            setTextSafe('footer-urg-phone', appState.emergencyPhone);
+            setHrefSafe('footer-urg-link', 'tel:' + urgTelClean);
+            setHrefSafe('footer-wa-link', 'https://wa.me/' + waClean);
+            setHrefSafe('footer-ig-link', 'https://www.instagram.com/' + igSlug + '/');
+            setTextSafe('footer-disclaimer-text', appState.footerDisclaimer);
+
+            renderServicesSection();
+            renderGallerySection();
+            updateLeadCounters();
+        }
+
+        function renderServicesSection() {
+            const grid = document.getElementById('services-grid');
+            grid.innerHTML = '';
+
+            appState.services.forEach((srv, idx) => {
+                const article = document.createElement('article');
+                article.className = 'bg-white rounded-2xl border border-pierre shadow-sm hover:shadow-xl transition overflow-hidden flex flex-col';
+
+                const pointsHtml = (srv.points || []).map(pt =>
+                    `<li class="flex items-start gap-2 text-xs sm:text-sm text-[#3B352D]">
+                        <span class="w-1.5 h-1.5 rounded-full bg-[#0070F3] mt-2 shrink-0"></span>
+                        <span>${escapeHtml(pt)}</span>
+                    </li>`
+                ).join('');
+
+                article.innerHTML = `
+                    <div class="relative h-52 surface-pierre overflow-hidden">
+                        <img src="${escapeAttr(srv.image)}" alt="${escapeAttr(srv.title)}" onerror="handleImgError(this)" class="w-full h-full object-cover">
+                        <span class="absolute top-3 left-3 bg-[#141820]/85 text-white text-[11px] font-bold px-3 py-1 rounded-full">${escapeHtml(srv.tag || 'Prestation')}</span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+                        <div class="space-y-2.5">
+                            <h3 class="font-display text-xl font-extrabold text-[#141820]">${escapeHtml(srv.title)}</h3>
+                            <p class="text-sm text-[#4A433A] leading-relaxed">${escapeHtml(srv.description)}</p>
+                            <ul class="space-y-1.5 pt-1">${pointsHtml}</ul>
+                        </div>
+                        <div class="pt-3 border-t border-pierre flex flex-wrap items-center justify-between gap-2">
+                            <button type="button" onclick="prefillLeadForService('${escapeJsSingle(srv.title)}')" class="text-xs font-extrabold text-[#0070F3] hover:text-[#0058C2] cursor-pointer">
+                                Demander un échange →
+                            </button>
+                            <div class="pro-only items-center gap-1.5">
+                                <button type="button" onclick="openServiceEditorModal('${escapeJsSingle(srv.id)}')" class="bg-[#F3EDE2] hover:bg-[#EAE0D0] text-[#141820] px-2.5 py-1 rounded-lg text-[11px] font-bold cursor-pointer">Modifier</button>
+                                ${appState.services.length > 1 ? `<button type="button" onclick="deleteServiceAt(${idx})" class="bg-red-50 hover:bg-red-100 text-red-700 px-2.5 py-1 rounded-lg text-[11px] font-bold cursor-pointer">Suppr.</button>` : ''}
+                            </div>
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(article);
+            });
+        }
+
+        function renderGallerySection() {
+            const grid = document.getElementById('gallery-grid');
+            grid.innerHTML = '';
+
+            appState.gallery.forEach((item, idx) => {
+                const card = document.createElement('figure');
+                card.className = 'bg-white rounded-2xl border border-pierre overflow-hidden shadow-sm flex flex-col';
+
+                card.innerHTML = `
+                    <div class="relative h-60 surface-pierre overflow-hidden">
+                        <img src="${escapeAttr(item.image)}" alt="${escapeAttr(item.brand + ' — ' + item.city)}" onerror="handleImgError(this)" class="w-full h-full object-cover">
+                        <div class="absolute top-3 left-3 flex items-center gap-1.5">
+                            <span class="bg-[#0070F3] text-white text-xs font-extrabold px-3 py-1 rounded-full shadow">${escapeHtml(item.brand)}</span>
+                            <span class="bg-[#141820]/85 text-white text-xs font-semibold px-2.5 py-1 rounded-full">${escapeHtml(item.city)}</span>
+                        </div>
+                    </div>
+                    <figcaption class="p-4 flex-1 flex items-center justify-between gap-2">
+                        <span class="text-xs sm:text-sm font-semibold text-[#2E2923]">${escapeHtml(item.caption)}</span>
+                        <div class="pro-only items-center gap-1 shrink-0">
+                            <button type="button" onclick="openGalleryEditorModal('${escapeJsSingle(item.id)}')" class="bg-[#F3EDE2] hover:bg-[#EAE0D0] text-[#141820] px-2.5 py-1 rounded-lg text-[11px] font-bold cursor-pointer">Modifier</button>
+                            ${appState.gallery.length > 1 ? `<button type="button" onclick="deleteGalleryAt(${idx})" class="bg-red-50 hover:bg-red-100 text-red-700 px-2 py-1 rounded-lg text-[11px] font-bold cursor-pointer">&times;</button>` : ''}
+                        </div>
+                    </figcaption>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function updateLeadCounters() {
+            const countEl = document.getElementById('bar-leads-count');
+            if (countEl) countEl.textContent = String(leadsState.length);
+        }
+
+        window.toggleMobileNav = function() {
+            document.getElementById('mobile-nav').classList.toggle('hidden');
+        };
+
+        window.closeMobileNav = function() {
+            document.getElementById('mobile-nav').classList.add('hidden');
+        };
+
+        window.prefillLeadForService = function(serviceTitle) {
+            const sel = document.getElementById('lead-category');
+            if (serviceTitle.toLowerCase().includes('tous corps')) sel.value = "Travaux tous corps d'état (TCE)";
+            else if (serviceTitle.toLowerCase().includes('informatique')) sel.value = 'Informatique & réseaux (RJ45 / Wi-Fi / PDV)';
+            else if (serviceTitle.toLowerCase().includes('finitions')) sel.value = 'Finitions ouverture boutique';
+            else sel.value = 'Aménagement boutique / local';
+            document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+        };
+
+        window.handleLeadSubmit = async function(event) {
+            event.preventDefault();
+            if (isSubmittingLead) return;
+
+            const name = document.getElementById('lead-name').value.trim();
+            const phone = document.getElementById('lead-phone').value.trim();
+            const category = document.getElementById('lead-category').value;
+            const city = document.getElementById('lead-city').value.trim();
+            const message = document.getElementById('lead-message').value.trim();
+
+            const digitsOnly = phone.replace(/\D/g, '');
+            if (digitsOnly.length < 8) {
+                showToast('Veuillez saisir un numéro de téléphone valide.');
+                document.getElementById('lead-phone').focus();
+                return;
+            }
+
+            isSubmittingLead = true;
+            const submitBtn = document.getElementById('lead-submit-btn');
+            if (submitBtn) submitBtn.disabled = true;
+
+            const newLead = {
+                id: 'local-' + Date.now(),
+                name,
+                phone,
+                category,
+                city,
+                message,
+                date: new Date().toLocaleDateString('fr-FR', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' })
+            };
+
+            leadsState.unshift(newLead);
+            saveLocalCache();
+            updateLeadCounters();
+
+            try {
+                await insertSupabaseLead(newLead);
+                const fresh = await fetchSupabaseLeads();
+                if (Array.isArray(fresh) && fresh.length > 0) {
+                    leadsState = fresh;
+                    saveLocalCache();
+                    updateLeadCounters();
+                }
+            } catch (e) {}
+
+            const box = document.getElementById('lead-feedback');
+            box.textContent = `Merci ${name} : votre demande concernant « ${category} » (${city}) a bien été enregistrée.`;
+            box.classList.remove('hidden');
+            document.getElementById('lead-form').reset();
+            showToast('Demande envoyée.');
+
+            isSubmittingLead = false;
+            if (submitBtn) submitBtn.disabled = false;
+        };
+
+        window.openProDashboard = async function(tabName = 'content') {
+            if (!isProLoggedIn) {
+                window.handleProButtonClick();
+                return;
+            }
+            document.getElementById('pro-logo-url').value = appState.customLogo || '';
+            document.getElementById('cfg-proj-phone').value = appState.projectPhone || '';
+            document.getElementById('cfg-urg-phone').value = appState.emergencyPhone || '';
+            document.getElementById('cfg-wa-num').value = appState.whatsappNumber || '';
+            document.getElementById('cfg-ig-handle').value = appState.instagramHandle || '';
+            document.getElementById('cfg-hero-title').value = appState.heroTitle || '';
+            document.getElementById('cfg-hero-sub').value = appState.heroSubtitle || '';
+            document.getElementById('cfg-zones-summary').value = appState.zonesSummary || '';
+            document.getElementById('cfg-cities-list').value = appState.citiesListText || '';
+            document.getElementById('cfg-disclaimer').value = appState.footerDisclaimer || '';
+
+            renderProServicesManager();
+            renderProGalleryManager();
+            renderProLeadsManager();
+            switchProTab(tabName);
+            openModal('pro-dashboard-modal');
+
+            try {
+                const freshLeads = await fetchSupabaseLeads();
+                if (Array.isArray(freshLeads) && freshLeads.length > 0) {
+                    leadsState = freshLeads;
+                    saveLocalCache();
+                    updateLeadCounters();
+                    renderProLeadsManager();
+                }
+            } catch (e) {}
+        };
+
+        window.switchProTab = function(tabName) {
+            const tabs = ['content', 'services', 'gallery', 'leads'];
+            tabs.forEach(t => {
+                document.getElementById('pro-panel-' + t).classList.toggle('hidden', t !== tabName);
+            });
+            document.querySelectorAll('.pro-tab-btn').forEach(btn => {
+                const active = btn.dataset.proTab === tabName;
+                btn.className = active
+                    ? 'pro-tab-btn px-3 py-1.5 rounded-xl text-xs font-extrabold bg-[#0070F3] text-white cursor-pointer'
+                    : 'pro-tab-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 cursor-pointer';
+            });
+        };
+
+        function readCompressedImage(file, maxW = 900, quality = 0.72) {
+            return new Promise((resolve) => {
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    const img = new Image();
+                    img.onload = () => {
+                        let w = img.width;
+                        let h = img.height;
+                        if (w > maxW) {
+                            h = Math.round((h * maxW) / w);
+                            w = maxW;
+                        }
+                        const canvas = document.createElement('canvas');
+                        canvas.width = w;
+                        canvas.height = h;
+                        const ctx = canvas.getContext('2d');
+                        ctx.drawImage(img, 0, 0, w, h);
+                        resolve(canvas.toDataURL('image/jpeg', quality));
+                    };
+                    img.onerror = () => resolve(e.target.result);
+                    img.src = e.target.result;
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+
+        window.handleLogoUpload = async function(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const dataUrl = await readCompressedImage(file, 360, 0.82);
+            appState.customLogo = dataUrl;
+            document.getElementById('pro-logo-url').value = dataUrl;
+            await persistState('Logo mis à jour.');
+        };
+
+        window.applyLogoFromUrl = async function() {
+            const url = document.getElementById('pro-logo-url').value.trim();
+            appState.customLogo = url;
+            await persistState(url ? 'Logo personnalisé appliqué.' : 'Logo officiel KG rétabli.');
+        };
+
+        window.resetDefaultLogo = async function() {
+            appState.customLogo = '';
+            document.getElementById('pro-logo-url').value = '';
+            await persistState('Logo officiel KG rétabli.');
+        };
+
+        window.saveProContentChanges = async function() {
+            appState.projectPhone = document.getElementById('cfg-proj-phone').value.trim() || DEFAULT_STATE.projectPhone;
+            appState.emergencyPhone = document.getElementById('cfg-urg-phone').value.trim() || DEFAULT_STATE.emergencyPhone;
+            appState.whatsappNumber = document.getElementById('cfg-wa-num').value.trim() || DEFAULT_STATE.whatsappNumber;
+            appState.instagramHandle = document.getElementById('cfg-ig-handle').value.trim() || DEFAULT_STATE.instagramHandle;
+            appState.heroTitle = document.getElementById('cfg-hero-title').value.trim() || DEFAULT_STATE.heroTitle;
+            appState.heroSubtitle = document.getElementById('cfg-hero-sub').value.trim() || DEFAULT_STATE.heroSubtitle;
+            appState.zonesSummary = document.getElementById('cfg-zones-summary').value.trim() || DEFAULT_STATE.zonesSummary;
+            appState.citiesListText = document.getElementById('cfg-cities-list').value.trim() || DEFAULT_STATE.citiesListText;
+            appState.footerDisclaimer = document.getElementById('cfg-disclaimer').value.trim() || DEFAULT_STATE.footerDisclaimer;
+
+            await persistState('Informations enregistrées.');
+        };
+
+        window.resetAllDefaultContent = async function() {
+            appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
+            await persistState('Contenu par défaut rétabli.');
+            openProDashboard('content');
+        };
+
+        window.quickEditField = function(path, label) {
+            if (!isProLoggedIn) {
+                window.handleProButtonClick();
+                return;
+            }
+            currentQuickEditPath = path;
+            document.getElementById('quick-text-title').textContent = 'Modifier : ' + label;
+            const val = path.startsWith('emergency.')
+                ? appState.emergency[path.split('.')[1]]
+                : appState[path];
+            document.getElementById('quick-text-area').value = val || '';
+            openModal('quick-text-modal');
+        };
+
+        window.saveQuickText = async function() {
+            if (!currentQuickEditPath) return;
+            const nextVal = document.getElementById('quick-text-area').value.trim();
+            if (nextVal) {
+                if (currentQuickEditPath.startsWith('emergency.')) {
+                    appState.emergency[currentQuickEditPath.split('.')[1]] = nextVal;
+                } else {
+                    appState[currentQuickEditPath] = nextVal;
+                }
+                await persistState('Texte mis à jour.');
+            }
+            closeModal('quick-text-modal');
+        };
+
+        function renderProServicesManager() {
+            const wrap = document.getElementById('pro-services-manager');
+            wrap.innerHTML = '';
+            appState.services.forEach((srv, idx) => {
+                const div = document.createElement('div');
+                div.className = 'bg-white rounded-xl border border-pierre p-4 flex flex-wrap items-center justify-between gap-3';
+                div.innerHTML = `
+                    <div class="space-y-1 max-w-2xl">
+                        <p class="font-display font-bold text-sm text-[#141820]">${escapeHtml(srv.title)}</p>
+                        <p class="text-xs text-[#4A433A]">${escapeHtml(srv.description)}</p>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button type="button" onclick="openServiceEditorModal('${escapeJsSingle(srv.id)}')" class="bg-[#F3EDE2] hover:bg-[#EAE0D0] text-[#141820] px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer">Modifier</button>
+                        ${appState.services.length > 1 ? `<button type="button" onclick="deleteServiceAt(${idx})" class="bg-red-50 hover:bg-red-100 text-red-700 px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer">Supprimer</button>` : ''}
+                    </div>
+                `;
+                wrap.appendChild(div);
+            });
+        }
+
+        window.openServiceEditorModal = function(srvId) {
+            if (!isProLoggedIn) {
+                window.handleProButtonClick();
+                return;
+            }
+            document.getElementById('srv-edit-photo-file').value = '';
+            if (srvId) {
+                const srv = appState.services.find(s => s.id === srvId);
+                if (!srv) return;
+                document.getElementById('service-modal-title').textContent = 'Modifier la prestation';
+                document.getElementById('srv-edit-id').value = srv.id;
+                document.getElementById('srv-edit-title').value = srv.title;
+                document.getElementById('srv-edit-tag').value = srv.tag || '';
+                document.getElementById('srv-edit-desc').value = srv.description;
+                document.getElementById('srv-edit-points').value = (srv.points || []).join('\n');
+                document.getElementById('srv-edit-photo-url').value = srv.image || '';
+            } else {
+                document.getElementById('service-modal-title').textContent = 'Ajouter une prestation';
+                document.getElementById('srv-edit-id').value = '';
+                document.getElementById('srv-edit-title').value = '';
+                document.getElementById('srv-edit-tag').value = 'Prestation';
+                document.getElementById('srv-edit-desc').value = '';
+                document.getElementById('srv-edit-points').value = '';
+                document.getElementById('srv-edit-photo-url').value = 'https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=900&q=80';
+            }
+            openModal('service-editor-modal');
+        };
+
+        window.handleModalPhotoFile = async function(event, targetInputId) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const compressed = await readCompressedImage(file, 900, 0.72);
+            document.getElementById(targetInputId).value = compressed;
+            showToast('Photo chargée.');
+        };
+
+        window.saveServiceFromModal = async function() {
+            const id = document.getElementById('srv-edit-id').value;
+            const title = document.getElementById('srv-edit-title').value.trim();
+            const tag = document.getElementById('srv-edit-tag').value.trim();
+            const description = document.getElementById('srv-edit-desc').value.trim();
+            const points = document.getElementById('srv-edit-points').value
+                .split('\n')
+                .map(s => s.trim())
+                .filter(Boolean);
+            const image = document.getElementById('srv-edit-photo-url').value.trim() || 'https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=900&q=80';
+
+            if (!title || !description) {
+                showToast('Veuillez renseigner le titre et la description.');
+                return;
+            }
+
+            if (id) {
+                const target = appState.services.find(s => s.id === id);
+                if (target) {
+                    target.title = title;
+                    target.tag = tag;
+                    target.description = description;
+                    target.points = points;
+                    target.image = image;
+                }
+            } else {
+                appState.services.push({
+                    id: 'srv-' + Date.now(),
+                    title,
+                    tag,
+                    description,
+                    points,
+                    image
+                });
+            }
+
+            closeModal('service-editor-modal');
+            await persistState('Activité / prestation enregistrée.');
+            renderProServicesManager();
+        };
+
+        window.handleQuickAddService = async function(event) {
+            event.preventDefault();
+            if (!isProLoggedIn) {
+                window.handleProButtonClick();
+                return;
+            }
+            const title = document.getElementById('quick-srv-title').value.trim();
+            const tag = document.getElementById('quick-srv-tag').value.trim() || 'Activité & Prestation';
+            const description = document.getElementById('quick-srv-desc').value.trim();
+            const points = document.getElementById('quick-srv-points').value
+                .split(',')
+                .map(s => s.trim())
+                .filter(Boolean);
+            const image = document.getElementById('quick-srv-image').value.trim() || 'https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=900&q=80';
+
+            if (!title || !description) {
+                showToast('Veuillez renseigner le titre et la description.');
+                return;
+            }
+
+            appState.services.push({
+                id: 'srv-' + Date.now(),
+                title,
+                tag,
+                description,
+                points,
+                image
+            });
+
+            document.getElementById('quick-srv-title').value = '';
+            document.getElementById('quick-srv-tag').value = '';
+            document.getElementById('quick-srv-desc').value = '';
+            document.getElementById('quick-srv-points').value = '';
+            document.getElementById('quick-srv-image').value = '';
+
+            await persistState('Nouvelle activité / prestation ajoutée.');
+            renderProServicesManager();
+        };
+
+        window.deleteServiceAt = async function(idx) {
+            if (appState.services.length <= 1) return;
+            appState.services.splice(idx, 1);
+            await persistState('Prestation supprimée.');
+            renderProServicesManager();
+        };
+
+        function renderProGalleryManager() {
+            const wrap = document.getElementById('pro-gallery-manager');
+            wrap.innerHTML = '';
+            appState.gallery.forEach((item, idx) => {
+                const div = document.createElement('div');
+                div.className = 'bg-white rounded-xl border border-pierre p-3.5 flex items-center gap-3.5';
+                div.innerHTML = `
+                    <img src="${escapeAttr(item.image)}" alt="${escapeAttr(item.brand)}" onerror="handleImgError(this)" class="w-20 h-16 rounded-lg object-cover shrink-0 bg-slate-200">
+                    <div class="flex-1 min-w-0">
+                        <p class="font-display font-bold text-xs text-[#0058C2]">${escapeHtml(item.brand)} • ${escapeHtml(item.city)}</p>
+                        <p class="text-xs text-[#2E2923] truncate">${escapeHtml(item.caption)}</p>
+                        <div class="flex items-center gap-2 mt-2">
+                            <button type="button" onclick="openGalleryEditorModal('${escapeJsSingle(item.id)}')" class="bg-[#F3EDE2] hover:bg-[#EAE0D0] text-[#141820] px-2.5 py-1 rounded text-[11px] font-bold cursor-pointer">Modifier</button>
+                            ${appState.gallery.length > 1 ? `<button type="button" onclick="deleteGalleryAt(${idx})" class="bg-red-50 hover:bg-red-100 text-red-700 px-2.5 py-1 rounded text-[11px] font-bold cursor-pointer">Suppr.</button>` : ''}
+                        </div>
+                    </div>
+                `;
+                wrap.appendChild(div);
+            });
+        }
+
+        window.openGalleryEditorModal = function(galId) {
+            if (!isProLoggedIn) {
+                window.handleProButtonClick();
+                return;
+            }
+            document.getElementById('gal-edit-photo-file').value = '';
+            if (galId) {
+                const item = appState.gallery.find(g => g.id === galId);
+                if (!item) return;
+                document.getElementById('gallery-modal-title').textContent = 'Modifier la photo de réalisation';
+                document.getElementById('gal-edit-id').value = item.id;
+                document.getElementById('gal-edit-brand').value = item.brand || '';
+                document.getElementById('gal-edit-city').value = item.city || '';
+                document.getElementById('gal-edit-caption').value = item.caption || '';
+                document.getElementById('gal-edit-photo-url').value = item.image || '';
+            } else {
+                document.getElementById('gallery-modal-title').textContent = 'Ajouter une photo de réalisation';
+                document.getElementById('gal-edit-id').value = '';
+                document.getElementById('gal-edit-brand').value = '';
+                document.getElementById('gal-edit-city').value = '';
+                document.getElementById('gal-edit-caption').value = '';
+                document.getElementById('gal-edit-photo-url').value = 'https://images.unsplash.com/photo-1567401893414-76b7b1e5a7a5?auto=format&fit=crop&w=900&q=80';
+            }
+            openModal('gallery-editor-modal');
+        };
+
+        window.saveGalleryFromModal = async function() {
+            const id = document.getElementById('gal-edit-id').value;
+            const brand = document.getElementById('gal-edit-brand').value.trim();
+            const city = document.getElementById('gal-edit-city').value.trim();
+            const caption = document.getElementById('gal-edit-caption').value.trim();
+            const image = document.getElementById('gal-edit-photo-url').value.trim() || 'https://images.unsplash.com/photo-1567401893414-76b7b1e5a7a5?auto=format&fit=crop&w=900&q=80';
+
+            if (!brand || !city || !caption) {
+                showToast('Veuillez renseigner l\'enseigne, la ville et la description.');
+                return;
+            }
+
+            if (id) {
+                const target = appState.gallery.find(g => g.id === id);
+                if (target) {
+                    target.brand = brand;
+                    target.city = city;
+                    target.caption = caption;
+                    target.image = image;
+                }
+            } else {
+                appState.gallery.push({
+                    id: 'gal-' + Date.now(),
+                    brand,
+                    city,
+                    caption,
+                    image
+                });
+            }
+
+            closeModal('gallery-editor-modal');
+            await persistState('Galerie mise à jour.');
+            renderProGalleryManager();
+        };
+
+        window.deleteGalleryAt = async function(idx) {
+            if (appState.gallery.length <= 1) return;
+            appState.gallery.splice(idx, 1);
+            await persistState('Photo supprimée.');
+            renderProGalleryManager();
+        };
+
+        function renderProLeadsManager() {
+            const wrap = document.getElementById('pro-leads-manager');
+            wrap.innerHTML = '';
+            if (!leadsState.length) {
+                wrap.innerHTML = '<p class="text-sm text-[#5C5449] bg-white rounded-xl border border-pierre p-6 text-center">Aucune demande reçue pour le moment.</p>';
+                return;
+            }
+
+            leadsState.forEach((l, idx) => {
+                const card = document.createElement('div');
+                card.className = 'bg-white rounded-xl border border-pierre p-4 space-y-2';
+                card.innerHTML = `
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                            <span class="font-display font-extrabold text-sm text-[#141820]">${escapeHtml(l.name)}</span>
+                            <span class="text-xs text-[#5C5449] ml-2">${escapeHtml(l.city)} ${l.date ? '• ' + escapeHtml(l.date) : ''}</span>
+                        </div>
+                        <span class="text-[11px] font-bold bg-[#F3EDE2] border border-pierre text-[#0058C2] px-2.5 py-0.5 rounded-full">${escapeHtml(l.category)}</span>
+                    </div>
+                    <p class="text-xs text-[#2E2923] surface-albâtre border border-pierre p-2.5 rounded-lg">${escapeHtml(l.message)}</p>
+                    <div class="flex items-center justify-between text-xs pt-1">
+                        <a href="tel:${escapeAttr(l.phone)}" class="font-bold text-[#0070F3] hover:underline">Tél : ${escapeHtml(l.phone)}</a>
+                        <button type="button" onclick="deleteLeadAt(${idx})" class="text-red-700 hover:underline font-bold cursor-pointer">Supprimer</button>
+                    </div>
+                `;
+                wrap.appendChild(card);
+            });
+        }
+
+        window.refreshLeadsFromCloud = async function() {
+            try {
+                const fresh = await fetchSupabaseLeads();
+                if (Array.isArray(fresh)) {
+                    leadsState = fresh;
+                    saveLocalCache();
+                    updateLeadCounters();
+                    renderProLeadsManager();
+                    showToast('Liste actualisée.');
+                }
+            } catch (e) {
+                showToast('Affichage des demandes locales.');
+            }
+        };
+
+        window.deleteLeadAt = async function(idx) {
+            const target = leadsState[idx];
+            if (!target) return;
+            leadsState.splice(idx, 1);
+            saveLocalCache();
+            updateLeadCounters();
+            renderProLeadsManager();
+            try {
+                await deleteSupabaseLead(target.id);
+                showToast('Demande supprimée.');
+            } catch (e) {
+                showToast('Supprimé en local.');
+            }
+        };
+
+        window.openModal = function(id) {
+            document.getElementById(id).classList.remove('hidden');
+        };
+
+        window.closeModal = function(id) {
+            document.getElementById(id).classList.add('hidden');
+        };
+
+        function escapeHtml(str) {
+            return String(str || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;');
+        }
+
+        function escapeAttr(str) {
+            return escapeHtml(str);
+        }
+
+        function escapeJsSingle(str) {
+            return String(str || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+        }
+
+        function showToast(msg) {
+            const box = document.getElementById('toast-box');
+            box.textContent = msg;
+            box.classList.remove('hidden');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                box.classList.add('hidden');
+            }, 3200);
+        }
+    </script>
+</body>
+</html>
